@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SchoolPro - School Management System</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#fff8e1;display:flex}
+.sidebar{width:220px;background:#f9a825;min-height:100vh;padding:20px;color:#fff;position:fixed}
+.sidebar h2{margin-bottom:25px}
+.sidebar a{display:block;color:#fff;text-decoration:none;padding:12px;margin:6px 0;border-radius:8px;cursor:pointer}
+.sidebar a:hover,.sidebar a.active{background:#f57f17}
+.main{margin-left:220px;padding:25px;width:100%}
+.page{display:none}.page.active{display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin:20px 0}
+.card{background:#fff;padding:20px;border-radius:12px;box-shadow:0 2px 8px #ddd}
+.card h3{color:#f57f17;font-size:30px}
+table{width:100%;background:#fff;border-collapse:collapse;border-radius:10px;overflow:hidden;margin-top:15px}
+th{background:#f9a825;color:#fff;padding:12px;text-align:left}
+td{padding:12px;border-bottom:1px solid #eee}
+input,select{padding:11px;margin:6px 4px;border:1px solid #ccc;border-radius:8px}
+button{background:#f57f17;color:#fff;border:0;padding:11px 18px;border-radius:8px;cursor:pointer}
+.login{max-width:380px;margin:70px auto;background:#fff;padding:30px;border-radius:15px;text-align:center;box-shadow:0 2px 10px #ddd}
+.login input{width:100%}
+@media(max-width:700px){.sidebar{width:75px;padding:12px}.sidebar h2{font-size:15px}.sidebar a{font-size:12px;padding:9px 4px}.main{margin-left:75px;padding:14px}}
+</style>
+</head>
+<body>
+<div class="sidebar">
+<h2>🎓 SchoolPro</h2>
+<a onclick="show('dashboard',this)" class="active">Dashboard</a>
+<a onclick="show('students',this)">Students</a>
+<a onclick="show('teachers',this)">Teachers</a>
+<a onclick="show('classes',this)">Classes</a>
+<a onclick="show('attendance',this)">Attendance</a>
+<a onclick="show('grades',this)">Grades</a>
+<a onclick="show('fees',this)">Fees</a>
+<a onclick="show('timetable',this)">Timetable</a>
+<a onclick="show('parents',this)">Parents</a>
+<a onclick="show('reports',this)">Reports</a>
+<a onclick="show('login',this)">Login</a>
+</div>
+
+<div class="main">
+<section id="dashboard" class="page active">
+<h1>School Management Dashboard</h1><p>Welcome to SchoolPro</p>
+<div class="cards">
+<div class="card"><h3>1250</h3><p>Total Students</p></div>
+<div class="card"><h3>65</h3><p>Total Teachers</p></div>
+<div class="card"><h3>40</h3><p>Total Classes</p></div>
+<div class="card"><h3>92%</h3><p>Attendance Today</p></div>
+</div>
+<div class="card"><h2>Notice Board</h2><p>Annual Day celebration on December 28.</p><p>Unit Test starts from January 5.</p></div>
+</section>
+
+<section id="students" class="page"><h1>Student Records</h1>
+<input id="sname" placeholder="Student Name"><input id="sclass" placeholder="Class">
+<button onclick="addStudent()">Add Student</button>
+<input placeholder="Search student" onkeyup="searchStudent(this.value)">
+<table id="stable"><tr><th>Name</th><th>Class</th><th>Roll No</th><th>Status</th></tr>
+<tr><td>Arun Kumar</td><td>10-A</td><td>101</td><td>Active</td></tr>
+<tr><td>Priya Sharma</td><td>10-A</td><td>102</td><td>Active</td></tr>
+<tr><td>Rahul Verma</td><td>9-B</td><td>201</td><td>Active</td></tr></table></section>
+
+<section id="teachers" class="page"><h1>Teacher Management</h1>
+<table><tr><th>Name</th><th>Subject</th><th>Class</th><th>Phone</th></tr>
+<tr><td>Mr. Rajesh</td><td>Mathematics</td><td>10-A</td><td>9876543210</td></tr>
+<tr><td>Mrs. Anitha</td><td>Science</td><td>9-B</td><td>9876543211</td></tr>
+<tr><td>Mr. Karthik</td><td>English</td><td>8-C</td><td>9876543212</td></tr></table></section>
+
+<section id="classes" class="page"><h1>Class Management</h1>
+<div class="cards"><div class="card"><h3>10-A</h3><p>35 Students</p></div>
+<div class="card"><h3>9-B</h3><p>32 Students</p></div>
+<div class="card"><h3>8-C</h3><p>30 Students</p></div></div></section>
+
+<section id="attendance" class="page"><h1>Attendance</h1>
+<table><tr><th>Student</th><th>Present</th></tr>
+<tr><td>Arun Kumar</td><td><input type="checkbox" checked></td></tr>
+<tr><td>Priya Sharma</td><td><input type="checkbox" checked></td></tr>
+<tr><td>Rahul Verma</td><td><input type="checkbox"></td></tr></table>
+<br><button onclick="alert('Attendance Saved Successfully')">Save Attendance</button></section>
+
+<section id="grades" class="page"><h1>Grades</h1>
+<table><tr><th>Student</th><th>Maths</th><th>Science</th><th>English</th><th>Grade</th></tr>
+<tr><td>Arun Kumar</td><td>92</td><td>88</td><td>85</td><td>A</td></tr>
+<tr><td>Priya Sharma</td><td>96</td><td>94</td><td>91</td><td>A+</td></tr></table></section>
+
+<section id="fees" class="page"><h1>Fee Management</h1>
+<table><tr><th>Student</th><th>Total Fee</th><th>Paid</th><th>Status</th></tr>
+<tr><td>Arun Kumar</td><td>25000</td><td>25000</td><td>Paid</td></tr>
+<tr><td>Priya Sharma</td><td>25000</td><td>15000</td><td>Pending</td></tr></table></section>
+
+<section id="timetable" class="page"><h1>Class Timetable</h1>
+<table><tr><th>Day</th><th>9 AM</th><th>10 AM</th><th>11 AM</th><th>12 PM</th></tr>
+<tr><td>Monday</td><td>Maths</td><td>Science</td><td>English</td><td>Social</td></tr>
+<tr><td>Tuesday</td><td>English</td><td>Maths</td><td>Computer</td><td>Science</td></tr>
+<tr><td>Wednesday</td><td>Science</td><td>Social</td><td>Maths</td><td>Tamil</td></tr></table></section>
+
+<section id="parents" class="page"><h1>Parent Communication</h1>
+<div class="card"><h3>Send Message to Parents</h3>
+<input placeholder="Parent Name" style="width:100%">
+<input placeholder="Type your message" style="width:100%">
+<button onclick="alert('Message Sent Successfully')">Send Message</button></div></section>
+
+<section id="reports" class="page"><h1>Reports</h1>
+<div class="cards"><div class="card"><h3>92%</h3><p>Attendance Report</p></div>
+<div class="card"><h3>85%</h3><p>Academic Report</p></div>
+<div class="card"><h3>78%</h3><p>Fee Collection</p></div></div></section>
+
+<section id="login" class="page"><div class="login">
+<h1>🎓 SchoolPro Login</h1><br>
+<input placeholder="Username"><input type="password" placeholder="Password">
+<button onclick="alert('Login Successful')">Login</button></div></section>
+</div>
+
+<script>
+function show(id,el){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('.sidebar a').forEach(a=>a.classList.remove('active'));
+el.classList.add('active');
+}
+function addStudent(){
+let n=document.getElementById('sname').value;
+let c=document.getElementById('sclass').value;
+if(n==''||c==''){alert('Name and Class enter pannunga');return;}
+let t=document.getElementById('stable');
+let r=t.insertRow();
+r.innerHTML='<td>'+n+'</td><td>'+c+'</td><td>New</td><td>Active</td>';
+alert('Student Added Successfully');
+}
+function searchStudent(v){
+let rows=document.querySelectorAll('#stable tr');
+rows.forEach((r,i)=>{if(i>0)r.style.display=r.innerText.toLowerCase().includes(v.toLowerCase())?'':'none';});
+}
+</script>
+</body>
+</html>
